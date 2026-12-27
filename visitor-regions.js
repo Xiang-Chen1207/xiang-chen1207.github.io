@@ -1,20 +1,23 @@
 import { visitorGrid } from './assets/visitor-grid.js';
 
 const report = document.getElementById('visitor-regions');
-const endpoint = report?.dataset.endpoint;
+const site = 'https://xiang-chen1207.github.io';
+const dataURL = 'https://raw.githubusercontent.com/Xiang-Chen1207/xiang-chen1207.github.io/visitor-data/regions.json';
+const fallbackURL = 'https://api.github.com/repos/Xiang-Chen1207/xiang-chen1207.github.io/contents/regions.json?ref=visitor-data';
 const sessionKey = 'xiang-chen:regional-visit';
 const numbers = new Intl.NumberFormat('en-US');
+const anonymous = { credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' };
 
 // This module never reads or changes the Busuanzi identity.
-if (report && location.origin === 'https://xiang-chen1207.github.io') {
-  if (endpoint?.startsWith('https://')) {
-    loadRegions();
-  } else {
-    // Show the map, but do not send requests or imply that counting is active.
-    renderRegions({ places: [] });
-    report.querySelector('.region-empty').textContent = 'Regional visit tracking has not started yet.';
-    report.hidden = false;
+if (report && location.origin === site) {
+  if (reserveVisit()) {
+    // Use only the canonical root. No path, query, fragment or visitor ID.
+    // An opaque response cannot confirm delivery, so never retry the event.
+    fetch('https://librecounter.org/count?url=' + encodeURIComponent(site + '/'), {
+      ...anonymous, mode: 'no-cors', cache: 'no-store', keepalive: true
+    }).catch(() => {});
   }
+  loadRegions();
 }
 
 function reserveVisit() {
@@ -29,26 +32,33 @@ function reserveVisit() {
   }
 }
 
+async function readMap(url, headers = {}) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 4500);
+  try {
+    const response = await fetch(url, { ...anonymous, headers, signal: controller.signal });
+    if (!response.ok) throw Error('Region request failed');
+    const snapshot = await response.json();
+    if (!Array.isArray(snapshot?.places)) throw Error('Invalid map snapshot');
+    return snapshot;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 async function loadRegions() {
   const status = report.querySelector('.region-status');
   report.hidden = false;
   status.textContent = 'Loading regional visits…';
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 8000);
-  const record = reserveVisit();
   try {
-    const response = await fetch(endpoint, {
-      method: record ? 'POST' : 'GET',
-      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
-      cache: 'no-store', signal: controller.signal
-    });
-    if (!response.ok) throw Error('Region request failed');
-    renderRegions(await response.json());
+    // Both paths read the same public snapshot. Neither adds a visit.
+    const snapshot = await readMap(dataURL).catch(() =>
+      readMap(fallbackURL, { Accept: 'application/vnd.github.raw+json' })
+    );
+    renderRegions(snapshot);
     status.textContent = '';
   } catch {
     status.textContent = 'Regional visits are temporarily unavailable.';
-  } finally {
-    clearTimeout(timer);
   }
 }
 
