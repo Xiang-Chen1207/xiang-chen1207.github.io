@@ -1,0 +1,46 @@
+name: Refresh visitor map
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '13,43 * * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/visitor-regions.yml'
+      - '.github/visitor-regions.py'
+      - 'visitor-regions.js'
+permissions:
+  contents: write
+concurrency:
+  group: visitor-regions
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'Xiang-Chen1207/xiang-chen1207.github.io' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+      - name: Fetch read-only totals and filter the public map
+        run: python3 .github/visitor-regions.py > "$RUNNER_TEMP/regions.json"
+      - name: Update the data branch only when the map changes
+        shell: bash
+        run: |
+          set -euo pipefail
+          dest="$RUNNER_TEMP/visitor-data"
+          ref=refs/heads/visitor-data
+          if [[ -n "$(git ls-remote --heads origin "$ref")" ]]; then
+            git fetch --no-tags --depth=1 origin "$ref"
+            git worktree add --detach "$dest" FETCH_HEAD
+          else
+            git worktree add --orphan -b visitor-data "$dest"
+          fi
+          cd "$dest"
+          cp "$RUNNER_TEMP/regions.json" regions.json
+          git add -- regions.json
+          if git diff --cached --quiet; then
+            echo "No changes to public region totals."
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Refresh public region totals'
+          git push origin "HEAD:$ref"
