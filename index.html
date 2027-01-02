@@ -7,8 +7,8 @@
   <meta name="description" content="Xiang Chen is a senior undergraduate at SUSTech and will join the Tsinghua SIGS–SUSTech Joint Ph.D. Program in Biomedical Engineering in Fall 2027. Research interests include EEG foundation models, neuroscience-informed representation learning, affective brain–computer interfaces, and AI for Science.">
   <title>Xiang Chen | Academic Homepage</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=20270102-visitors">
-  <script src="script.js?v=20261029-news" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20270102-models">
+  <script src="script.js?v=20270102-models" defer></script>
   <script src="visitor-stats.js?v=20261030-visitors" defer></script>
 </head>
 <body id="top">
@@ -25,6 +25,7 @@
         <a href="#news">News</a>
         <a href="#education">Education</a>
         <a href="#experience">Experience</a>
+        <a href="#models">Models</a>
         <a href="#publications">Publications</a>
         <a href="#projects">Projects</a>
         <a href="#honors">Honors</a>
@@ -61,12 +62,18 @@
       <section id="about" class="about-section" aria-labelledby="about-heading">
         <div class="section-heading"><h2 id="about-heading">About Me</h2></div>
         <p>Hi! I'm <strong>Xiang Chen (陈翔)</strong>, a senior undergraduate majoring in Intelligent Medical Engineering at the <strong>Southern University of Science and Technology (SUSTech)</strong>. I will join the <strong>Tsinghua SIGS–SUSTech</strong> Joint Ph.D. Program in Biomedical Engineering in Fall 2027. My research interests include <strong>EEG foundation models</strong>, <strong>neuroscience-informed representation learning</strong>, <strong>affective brain–computer interfaces</strong>, and <strong>AI for Science</strong>.</p>
-        <p>I conduct research under the supervision of <a href="https://faculty.sustech.edu.cn/?go=2&amp;iscss=1&amp;lang=en&amp;orderby=date&amp;snapid=1&amp;tagid=liuqy" target="_blank" rel="noopener">Prof. Quanying Liu</a> at the Neural Computation and Control (NCC) Lab, focusing on developing EEG foundation models that integrate neurophysiological knowledge and generalize across subjects, datasets, and tasks. I am currently a Brain–Computer Interface Algorithm Intern at <a href="https://www.omni-intel.cn/" target="_blank" rel="noopener">Omni-Intelligence</a>. Previously, I conducted summer research at NYU Shanghai under the supervision of <a href="https://shanghai.nyu.edu/academics/faculty/directory/xing-tian" target="_blank" rel="noopener">Prof. Xing Tian</a>, studying neural timescales in SEEG during multimodal language tasks.</p>
+        <p>I conduct research under the supervision of <a href="https://faculty.sustech.edu.cn/?go=2&amp;iscss=1&amp;lang=en&amp;orderby=date&amp;snapid=1&amp;tagid=liuqy" target="_blank" rel="noopener">Prof. Quanying Liu</a> at the Neural Computation and Control (NCC) Lab, focusing on developing EEG foundation models that integrate neurophysiological knowledge and generalize across subjects, datasets, and tasks.</p>
+        <p>I am currently a Brain–Computer Interface Algorithm Intern at <a href="https://www.omni-intel.cn/" target="_blank" rel="noopener">Omni-Intelligence</a>, where I played a leading role in pretraining <strong><a href="#models">OmniEEG 0.1</a></strong>, a general-purpose EEG foundation model. At release, it ranked first on both NeuralBench and OmniEEG-Bench in linear probing evaluations.</p>
+        <p>Previously, I conducted summer research at NYU Shanghai under the supervision of <a href="https://shanghai.nyu.edu/academics/faculty/directory/xing-tian" target="_blank" rel="noopener">Prof. Xing Tian</a>, studying neural timescales in SEEG during multimodal language tasks.</p>
       </section>
 
       <section id="news" aria-labelledby="news-heading">
         <div class="section-heading"><h2 id="news-heading">News</h2></div>
         <ul id="news-list" class="news-list">
+          <li>
+            <time class="news-date" datetime="2026-12-21">2026.12</time>
+            <p>We released <strong><a href="https://research.omni-intel.cn/" target="_blank" rel="noopener">OmniEEG 0.1</a></strong>, ranking <strong>#1</strong> on both NeuralBench and OmniEEG-Bench in linear probing.</p>
+          </li>
           <li>
             <time class="news-date" datetime="2026-12-17">2026.12</time>
             <p>Our paper <em>PACE</em> was accepted to <strong>ICLR 2027</strong>.</p>
@@ -112,7 +119,10 @@
         <div class="research-list">
           <article class="research-entry">
             <div class="entry-heading"><h3>Brain–Computer Interface Algorithm Intern | <a href="https://www.omni-intel.cn/" target="_blank" rel="noopener">Omni-Intelligence</a></h3><span class="date"><em>Mar 2026 – Present</em></span></div>
-            <p>Working on EEG foundation model pretraining and post-training, recursive self-improvement, and EEG-driven approaches to embodied intelligence.</p>
+            <ul class="research-highlights">
+              <li><strong>Core contributor to <a href="#models">OmniEEG 0.1</a></strong>, with primary responsibility for large-scale self-supervised pretraining on approximately <strong>91,000&nbsp;hours</strong> of unlabeled EEG data.</li>
+              <li>Exploring EEG foundation model post-training, recursive self-improvement, and EEG-driven embodied intelligence.</li>
+            </ul>
           </article>
           <article class="research-entry">
             <div class="entry-heading"><h3>Research Student | NCC Lab, SUSTech</h3><span class="date"><em>Apr 2025 – Present</em></span></div>
@@ -123,6 +133,40 @@
             <p>Investigated intrinsic neural timescales in SEEG during multimodal language processing under the supervision of <a href="https://shanghai.nyu.edu/academics/faculty/directory/xing-tian" target="_blank" rel="noopener">Prof. Xing Tian</a>.</p>
           </article>
         </div>
+      </section>
+
+      <section id="models" aria-labelledby="models-heading">
+        <div class="section-heading"><h2 id="models-heading">Featured Models</h2></div>
+        <article class="featured-model" aria-labelledby="omnieeg-heading">
+          <div class="model-header">
+            <div class="entry-heading">
+              <p class="venue">Core Contributor · Large-Scale Pretraining</p>
+              <time class="date" datetime="2026-12">December 2026</time>
+            </div>
+            <h3 id="omnieeg-heading">OmniEEG 0.1: A <span>General-Purpose</span> EEG Foundation Model</h3>
+          </div>
+          <figure class="model-figure">
+            <a href="https://research.omni-intel.cn/" target="_blank" rel="noopener" aria-label="Explore the OmniEEG-Bench results on the project page">
+              <img src="assets/models/omnieeg-0.1-rank.svg" alt="OmniEEG 0.1 and UBM-Base on six task families. Across 42 shared tasks, their mean ranks were 3.12 and 3.98 respectively. The outer ring is first place." width="344" height="274" loading="lazy" decoding="async">
+            </a>
+            <figcaption>OmniEEG-Bench · Mean rank by task family</figcaption>
+          </figure>
+          <div class="model-body">
+            <p>I was primarily responsible for the large-scale pretraining of OmniEEG 0.1 at <span>Omni-Intelligence</span>. The model learns transferable EEG representations across recording devices, electrode layouts, and tasks.</p>
+            <dl class="model-stats">
+              <div><dt>Pretraining hours</dt><dd>91K+</dd></div>
+              <div><dt>NeuralBench</dt><dd>#1 <span>/ 10</span></dd></div>
+              <div><dt>OmniEEG-Bench</dt><dd>#1 <span>/ 12</span></dd></div>
+            </dl>
+            <p class="model-note">Rankings at release, based on mean task rank under linear probing.</p>
+            <div class="project-links">
+              <a class="paper-link" href="https://research.omni-intel.cn/" target="_blank" rel="noopener">Project Page</a>
+              <a class="paper-link" href="https://github.com/Omni-Intel/OmniEEG-0.1" target="_blank" rel="noopener">GitHub</a>
+              <a class="paper-link" href="https://huggingface.co/omni-intel/OmniEEG-0.1" target="_blank" rel="noopener">Hugging Face</a>
+              <a class="paper-link" href="https://modelscope.ai/models/omni-intel/OmniEEG-0.1" target="_blank" rel="noopener">ModelScope</a>
+            </div>
+          </div>
+        </article>
       </section>
 
       <section id="publications" aria-labelledby="publications-heading">
@@ -249,7 +293,7 @@
       </section>
 
       <footer class="site-footer">
-        <p>© 2026 Xiang Chen <span aria-hidden="true">·</span> Last updated December 2026</p>
+        <p>© 2027 Xiang Chen <span aria-hidden="true">·</span> Last updated January 2027</p>
         <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
       </footer>
     </main>

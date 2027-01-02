@@ -34,7 +34,7 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const narrowScreen = window.matchMedia('(max-width: 620px)');
+const narrowScreen = window.matchMedia('(max-width: 720px)');
 narrowScreen.addEventListener('change', () => {
   const focusedOnToggle = document.activeElement === menuButton;
   const focusedInMenu = navigation.contains(document.activeElement);

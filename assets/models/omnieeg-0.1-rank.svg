@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 274" width="344" height="274" role="img" aria-labelledby="title desc" font-family="Roboto, Arial, sans-serif">
+  <title id="title">OmniEEG-Bench · Linear probing across 42 shared tasks</title>
+  <desc id="desc">The outer hexagon is rank 1 and the center is rank 12. Average rank across shared tasks in each family, OmniEEG 0.1 versus UBM-Base. Consciousness and state (6 tasks) 1.67 vs 3.00. Cognition and emotion (11 tasks) 3.91 vs 4.27. Naturalistic stimulus decoding (3 tasks) 4.33 vs 6.00. Motor and interaction (7 tasks) 2.71 vs 2.14. Signal reliability (1 task) 2.00 vs 1.00. Biometrics and disease (14 tasks) 3.14 vs 4.86.</desc>
+  <!-- Source: https://research.omni-intel.cn/ (Flatten + linear, Dec 2026). Task families follow https://arxiv.org/abs/2606.00815, Table 1. -->
+  <g stroke="#d7d1e4" stroke-width="1" fill="none" stroke-linejoin="round">
+    <polygon points="172.00,27.00 255.14,75.00 255.14,171.00 172.00,219.00 88.86,171.00 88.86,75.00" fill="#faf9fe" stroke="#b9b0ce"/>
+    <polygon points="172.00,44.45 240.02,83.73 240.02,162.27 172.00,201.55 103.98,162.27 103.98,83.73" fill="white" stroke="#e1ddeb"/>
+    <polygon points="172.00,61.91 224.91,92.45 224.91,153.55 172.00,184.09 119.09,153.55 119.09,92.45" fill="#faf9fe" stroke="#e1ddeb"/>
+    <polygon points="172.00,79.36 209.79,101.18 209.79,144.82 172.00,166.64 134.21,144.82 134.21,101.18" fill="white" stroke="#e1ddeb"/>
+    <polygon points="172.00,96.82 194.67,109.91 194.67,136.09 172.00,149.18 149.33,136.09 149.33,109.91" fill="#faf9fe" stroke="#e1ddeb"/>
+    <polygon points="172.00,114.27 179.56,118.64 179.56,127.36 172.00,131.73 164.44,127.36 164.44,118.64" fill="white" stroke="#e1ddeb"/>
+    <path d="M172.00 27.00 L172.00 219.00" stroke-dasharray="3 3" stroke="#bdb4cf"/>
+    <path d="M255.14 75.00 L88.86 171.00" stroke-dasharray="3 3" stroke="#bdb4cf"/>
+    <path d="M255.14 171.00 L88.86 75.00" stroke-dasharray="3 3" stroke="#bdb4cf"/>
+  </g>
+  <g stroke-linejoin="round">
+    <polygon points="172.00,44.45 230.40,89.28 217.35,149.18 172.00,209.03 88.86,171.00 118.01,91.83" fill="#087f82" fill-opacity=".08" stroke="#087f82" stroke-width="2.2" stroke-dasharray="5 4"/>
+    <polygon points="172.00,32.82 233.15,87.69 229.94,156.45 172.00,204.04 96.42,166.64 105.06,84.35" fill="#6840a5" fill-opacity=".16" stroke="#6840a5" stroke-width="2.8"/>
+    <rect x="168.90" y="41.35" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <rect x="227.30" y="86.18" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <rect x="214.25" y="146.08" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <rect x="168.90" y="205.93" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <rect x="85.76" y="167.90" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <rect x="114.91" y="88.73" width="6.2" height="6.2" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <circle cx="172.00" cy="32.82" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+    <circle cx="233.15" cy="87.69" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+    <circle cx="229.94" cy="156.45" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+    <circle cx="172.00" cy="204.04" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+    <circle cx="96.42" cy="166.64" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+    <circle cx="105.06" cy="84.35" r="4.2" fill="#6840a5" stroke="white" stroke-width="1.5"/>
+  </g>
+  <g font-size="12" fill="#57536a" text-anchor="middle" stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round">
+    <text x="161" y="29">1</text><text x="162" y="66">5</text><text x="162" y="101">9</text>
+  </g>
+  <g fill="#363448" font-size="13.8" font-weight="500" text-anchor="middle">
+    <text x="172" y="15">Consciousness &amp; state</text>
+    <text x="301" y="63">Cognition<tspan x="301" dy="16">&amp; emotion</tspan></text>
+    <text x="301" y="172">Natural<tspan x="301" dy="16">stimuli</tspan></text>
+    <text x="172" y="238">Motor &amp; interaction</text>
+    <text x="43" y="172">Signal<tspan x="43" dy="16">reliability</tspan></text>
+    <text x="43" y="63">Biometrics<tspan x="43" dy="16">&amp; disease</tspan></text>
+  </g>
+  <g font-size="14" font-weight="600">
+    <path d="M48 262h27" stroke="#6840a5" stroke-width="2.8"/>
+    <circle cx="61.5" cy="262" r="4" fill="#6840a5" stroke="white" stroke-width="1.3"/>
+    <text x="82" y="267" fill="#6840a5">OmniEEG 0.1</text>
+    <path d="M194 262h27" stroke="#087f82" stroke-dasharray="5 3" stroke-width="2.2"/>
+    <rect x="204" y="259" width="6" height="6" rx=".6" fill="white" stroke="#087f82" stroke-width="2"/>
+    <text x="228" y="267" fill="#087f82">UBM-Base</text>
+  </g>
+</svg>
